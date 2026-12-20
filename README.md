@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DEB BEAUTÉ SPA
 
-## Getting Started
+Site vitrine professionnel développé avec Next.js, TypeScript et Tailwind CSS.
 
-First, run the development server:
+## Lancement
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Le site est accessible sur `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Construction
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Déploiement Netlify
 
-To learn more about Next.js, take a look at the following resources:
+Le fichier `netlify.toml` configure la commande de production (`npm run build`) et Node.js 22. Netlify détecte Next.js et gère automatiquement son adaptateur OpenNext ; ne définissez pas de dossier de publication statique (`publish`) ni de plugin Next.js manuel.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Pour déployer le site :
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Envoyez le projet sur GitHub, GitLab ou Bitbucket.
+2. Dans Netlify, choisissez **Add new project** puis **Import an existing project** et connectez le dépôt.
+3. Gardez le répertoire de base à la racine du dépôt. Netlify lira `netlify.toml` et lancera le build à chaque mise à jour.
+4. Après le premier déploiement, configurez le domaine personnalisé dans les paramètres du projet Netlify si nécessaire.
 
-## Deploy on Vercel
+## Personnalisation
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Les informations de contact, les numéros WhatsApp, le réseau TikTok et les données commerciales sont centralisés dans `src/data/site.ts`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Les prestations et produits peuvent être modifiés dans les tableaux `categories` et `products`. Aucun tarif n'est affiché tant qu'il n'a pas été fourni.
+
+Les photographies actuelles sont temporaires. Remplacez-les par le logo, les affiches et les photographies réelles de l'institut dès qu'ils sont disponibles.
+
+Les URLs principales sont dans `src/data/site.ts` et `src/app/globals.css`.
+
+Le numéro principal WhatsApp est `+221 77 746 97 39`; le numéro secondaire est `+221 77 637 30 45`.
