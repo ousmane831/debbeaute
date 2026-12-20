@@ -228,10 +228,10 @@ footer p { color: var(--gray); font-family: var(--font-playfair), serif; font-st
   .main-nav.open { display: flex; }
   .main-nav a { height: 44px; display: flex; align-items: center; border-bottom: 1px solid rgba(255,255,255,.07); font-size: 12px; }
   .nav-reserve { margin-top: 8px; }
-  .hero { min-height: 680px; height: 92svh; align-items: end; }
+  .hero { min-height: 680px; height: 86svh; align-items: end; }
   .hero-image { background-position: 32% center; }
   .hero-overlay { background: linear-gradient(0deg, rgba(10,9,7,.95) 0%, rgba(10,9,7,.65) 55%, rgba(10,9,7,.2) 100%); }
-  .hero-content { width: calc(100% - 32px); padding: 0 0 75px; }
+  .hero-content { width: calc(100% - 32px); padding: 0; }
   .hero h1 { font-size: clamp(42px, 13.5vw, 58px); letter-spacing: -2px; }
   .hero h1 em { margin-left: clamp(36px, 14vw, 55px); }
   .hero-slogan { font-size: 21px; margin-top: 18px; }
