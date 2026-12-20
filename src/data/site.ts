@@ -110,13 +110,13 @@ export const products: Product[] = [
     name: "Produits de soins du visage",
     category: "Soins du visage",
     description: "Découvrez les soins pour le visage disponibles à l'institut.",
-    image: "/images/soins-visage.png",
+    image: "/images/Ampoule 120ml.jfif",
   },
   {
     name: "Produits de beauté",
     category: "Beauté",
     description: "Sélection de produits de beauté proposée par DEB BEAUTÉ SPA.",
-    image: "/images/produits.jpg",
+    image: "/images/beccss-body-care-products.jfif",
   },
   {
     name: "Gammes capillaires",

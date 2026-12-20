@@ -100,7 +100,7 @@ export default function DebBeaute() {
         <section id="apropos" className="about section">
           <div className="section-shell about-grid">
             <div className="about-visual">
-              <img src="/images/spa.jpg" alt="Espace spa avec soins et serviettes" />
+              <img src="/images/About.jfif" alt="Application d'huile lors d'un soin du corps au spa" />
               <div className="about-seal">
                 <Image className="about-seal-logo" src="/Logo_Deb_Beaute.png?v=2" alt="Logo DEB BEAUTÉ SPA" width={1840} height={854} unoptimized />
               </div>
