@@ -70,7 +70,7 @@ export const categories: ServiceCategory[] = [
     name: "Coiffure & Cheveux",
     shortName: "COIFFURE",
     description: "Créativité, tresses, twists et coiffures sur mesure.",
-    image: "/images/coiffure.jpg",
+    image: "/images/salon-coiffure.png",
     services: [
       { name: "Coiffure", description: "Coiffage et mise en beauté des cheveux." },
       { name: "Tresses", description: "Réalisation de tresses aux styles variés." },
@@ -110,7 +110,7 @@ export const products: Product[] = [
     name: "Produits de soins du visage",
     category: "Soins du visage",
     description: "Découvrez les soins pour le visage disponibles à l'institut.",
-    image: "/images/visage.jpg",
+    image: "/images/soins-visage.png",
   },
   {
     name: "Produits de beauté",
@@ -131,6 +131,6 @@ export const gallery = [
   { image: "/images/visage.jpg", alt: "Soin et produits pour le visage" },
   { image: "/images/mains.jpg", alt: "Manucure et soin des mains" },
   { image: "/images/regard.jpg", alt: "Accessoires de maquillage et beauté du regard" },
-  { image: "/images/coiffure.jpg", alt: "Coiffure en tresses" },
+  { image: "/images/salon-coiffure.png", alt: "Coiffeuse réalisant des tresses dans un salon" },
   { image: "/images/capillaire.jpg", alt: "Soin pour cheveux texturés" },
 ];
