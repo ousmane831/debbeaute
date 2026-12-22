@@ -3,3 +3,15 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+[[redirects]]
+  from = "http://*"
+  to = "https://debbeautespa.sn/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.debbeautespa.sn/*"
+  to = "https://debbeautespa.sn/:splat"
+  status = 301
+  force = true

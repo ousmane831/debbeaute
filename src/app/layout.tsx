@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
+const siteUrl = "https://debbeautespa.sn";
+
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
@@ -13,12 +15,39 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "DEB BEAUTÉ SPA | Institut de beauté à Dakar",
-  description: "Institut de beauté à Dakar : spa, soins du visage, onglerie, beauté du regard, coiffure, tresses et soins capillaires professionnels.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "DEB BEAUTÉ SPA | Institut de beauté et spa à Dakar",
+    template: "%s | DEB BEAUTÉ SPA",
+  },
+  description:
+    "DEB BEAUTÉ SPA, institut de beauté à Baobab, Dakar : spa, soins du visage, onglerie, beauté du regard, coiffure, tresses et soins capillaires professionnels.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "DEB BEAUTÉ SPA",
-    description: "Beauté, bien-être et élégance à Baobab, Dakar.",
+    title: "DEB BEAUTÉ SPA | Institut de beauté et spa à Dakar",
+    description:
+      "Beauté, bien-être et élégance à Baobab, Dakar. Découvrez nos soins, notre univers et nos prestations.",
+    siteName: "DEB BEAUTÉ SPA",
+    locale: "fr_SN",
     type: "website",
+    url: siteUrl,
+    images: [
+      {
+        url: "/Logo_Deb_Beaute.webp",
+        width: 1840,
+        height: 854,
+        alt: "Logo DEB BEAUTÉ SPA",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "DEB BEAUTÉ SPA | Institut de beauté et spa à Dakar",
+    description:
+      "Beauté, bien-être et élégance à Baobab, Dakar.",
+    images: ["/Logo_Deb_Beaute.webp"],
   },
 };
 
@@ -36,14 +65,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               "@context": "https://schema.org",
               "@type": "BeautySalon",
               name: "DEB BEAUTÉ SPA",
+              url: siteUrl,
               description: "Institut de beauté, spa, coiffure et vente de produits cosmétiques à Dakar.",
               telephone: ["+221 77 746 97 39", "+221 77 637 30 45"],
               address: {
                 "@type": "PostalAddress",
-                addressLocality: "Baobab, Dakar",
+                addressLocality: "Dakar",
+                addressRegion: "Dakar",
                 addressCountry: "SN",
+                addressNeighborhood: "Baobab",
               },
               areaServed: "Dakar",
+              logo: `${siteUrl}/Logo_Deb_Beaute.webp`,
               sameAs: ["https://www.tiktok.com/@debbeaute"],
             }),
           }}

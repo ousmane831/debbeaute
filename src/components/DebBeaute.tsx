@@ -59,7 +59,7 @@ export default function DebBeaute() {
       <header className={`site-header ${scrolled ? "scrolled" : ""}`}>
         <div className="nav-shell">
           <a className="brand" href="#accueil" aria-label="DEB BEAUTÉ SPA - Accueil" onClick={closeMenu}>
-            <Image className="brand-logo" src="/Logo_Deb_Beaute.png?v=2" alt="DEB BEAUTÉ" width={1840} height={854} preload unoptimized />
+            <Image className="brand-logo" src="/Logo_Deb_Beaute.webp" alt="DEB BEAUTÉ" width={1840} height={854} preload />
             <span className="brand-spa">SPA</span>
           </a>
           <button className="menu-toggle" type="button" aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"} aria-controls="primary-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen((value) => !value)}>
@@ -69,10 +69,11 @@ export default function DebBeaute() {
           <nav id="primary-navigation" className={`main-nav ${menuOpen ? "open" : ""}`} aria-label="Navigation principale">
             <a href="#accueil" onClick={closeMenu}>Accueil</a>
             <a href="#apropos" onClick={closeMenu}>À propos</a>
-            <a href="#prestations" onClick={closeMenu}>Prestations</a>
+            <a href="/prestations" onClick={closeMenu}>Prestations</a>
+            <a href="/conseils" onClick={closeMenu}>Conseils</a>
             <a href="#realisations" onClick={closeMenu}>Réalisations</a>
             <a href="#produits" onClick={closeMenu}>Produits</a>
-            <a href="#contact" onClick={closeMenu}>Contact</a>
+            <a href="/contact" onClick={closeMenu}>Contact</a>
             <button className="nav-reserve" type="button" onClick={() => { setModalService("Prestation à choisir"); closeMenu(); }}>Réserver</button>
           </nav>
         </div>
@@ -88,7 +89,7 @@ export default function DebBeaute() {
             <p className="hero-slogan">{siteConfig.slogan}</p>
             <p className="hero-copy">Votre adresse beauté à Dakar pour prendre soin de votre visage, de vos cheveux et de votre bien-être.</p>
             <div className="hero-actions">
-              <a className="button button-gold" href="#prestations">Découvrir nos prestations <ArrowIcon /></a>
+              <a className="button button-gold" href="/prestations">Découvrir nos prestations <ArrowIcon /></a>
               <button className="button button-outline" type="button" onClick={() => setModalService("Prestation à choisir")}>Prendre rendez-vous</button>
             </div>
           </div>
@@ -100,9 +101,9 @@ export default function DebBeaute() {
         <section id="apropos" className="about section">
           <div className="section-shell about-grid">
             <div className="about-visual">
-              <img src="/images/About.jfif" alt="Application d'huile lors d'un soin du corps au spa" />
+              <Image src="/images/About.webp" alt="Application d'huile lors d'un soin du corps au spa" width={736} height={1104} sizes="(max-width: 760px) 100vw, 50vw" priority />
               <div className="about-seal">
-                <Image className="about-seal-logo" src="/Logo_Deb_Beaute.png?v=2" alt="Logo DEB BEAUTÉ SPA" width={1840} height={854} unoptimized />
+                <Image className="about-seal-logo" src="/Logo_Deb_Beaute.webp" alt="Logo DEB BEAUTÉ SPA" width={1840} height={854} />
               </div>
             </div>
             <div className="about-copy">
@@ -128,14 +129,17 @@ export default function DebBeaute() {
               {categories.map((category, index) => (
                 <article className="category-card" key={category.name}>
                   <div className="card-image">
-                    <img src={category.image} alt={category.name} />
+                    <Image src={category.image} alt={category.name} width={1200} height={900} sizes="(max-width: 760px) 100vw, (max-width: 980px) 50vw, 33vw" />
                     <span>{String(index + 1).padStart(2, "0")}</span>
                   </div>
                   <div className="card-content">
                     <p>{category.shortName}</p>
                     <h3>{category.name}</h3>
                     <span>{category.description}</span>
-                    <button type="button" onClick={() => setModalService(category.services[0].name)}>Découvrir <ArrowIcon /></button>
+                    <div className="card-actions">
+                      <a href={`/prestations/${category.slug}`}>Découvrir <ArrowIcon /></a>
+                      <button type="button" onClick={() => setModalService(category.services[0].name)}>Réserver</button>
+                    </div>
                   </div>
                 </article>
               ))}
@@ -152,7 +156,10 @@ export default function DebBeaute() {
                           <h4>{service.name}</h4>
                           <p>{service.description}</p>
                         </div>
-                        <button type="button" onClick={() => setModalService(service.name)}>Réserver <ArrowIcon /></button>
+                        <div className="service-actions">
+                          <a href={`/prestations/${service.slug}`}>Voir</a>
+                          <button type="button" onClick={() => setModalService(service.name)}>Réserver <ArrowIcon /></button>
+                        </div>
                       </article>
                     ))}
                   </div>
@@ -192,7 +199,7 @@ export default function DebBeaute() {
             <div className="gallery-grid">
               {gallery.map((item, index) => (
                 <button type="button" key={item.image} className={`gallery-item item-${index + 1}`} onClick={() => setLightbox(item.image)} aria-label={`Voir : ${item.alt} en grand`}>
-                  <img src={item.image} alt={item.alt} />
+                  <Image src={item.image} alt={item.alt} width={1200} height={900} sizes="(max-width: 760px) 50vw, 33vw" />
                   <span>Voir <ArrowIcon /></span>
                 </button>
               ))}
@@ -245,7 +252,7 @@ export default function DebBeaute() {
               <div className="product-grid">
                 {filteredProducts.map((product: Product) => (
                   <article className="product-card" key={product.name}>
-                    <div className="product-image"><img src={product.image} alt={product.name} /></div>
+                    <div className="product-image"><Image src={product.image} alt={product.name} width={736} height={920} sizes="(max-width: 760px) 100vw, 33vw" /></div>
                     <div className="product-content">
                       <p>{product.category}</p>
                       <h3>{product.name}</h3>
@@ -280,6 +287,7 @@ export default function DebBeaute() {
                 <div><dt>Téléphone 2</dt><dd><a href={`tel:${siteConfig.phones.secondary.replace(/\s/g, "")}`}>{siteConfig.phones.secondary}</a></dd></div>
                 <div><dt>Réseau</dt><dd><a href={siteConfig.tiktok} target="_blank" rel="noopener noreferrer">TikTok @debbeaute</a></dd></div>
               </dl>
+              <a className="seo-text-link" href="/contact">Voir la page Contact</a>
             </div>
           </div>
         </section>
@@ -288,14 +296,15 @@ export default function DebBeaute() {
       <footer>
         <div className="section-shell footer-grid">
           <div className="brand footer-brand">
-            <Image className="brand-logo" src="/Logo_Deb_Beaute.png?v=2" alt="DEB BEAUTÉ" width={1840} height={854} unoptimized />
+            <Image className="brand-logo" src="/Logo_Deb_Beaute.webp" alt="DEB BEAUTÉ" width={1840} height={854} />
             <span className="brand-spa">SPA</span>
           </div>
           <p>Beauté, bien-être, élégance.</p>
           <div className="footer-links">
             <a href={siteConfig.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a>
-            <a href="#prestations">Prestations</a>
-            <a href="#contact">Contact</a>
+            <a href="/prestations">Prestations</a>
+            <a href="/conseils">Conseils</a>
+            <a href="/contact">Contact</a>
           </div>
         </div>
       </footer>
