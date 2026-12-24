@@ -36,8 +36,8 @@ export default function PrestationsPage() {
             <a className="button button-gold" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
               Demander des informations
             </a>
+            <a className="seo-text-link" href="/contact">Voir les coordonnées de DEB BEAUTÉ SPA</a>
           </div>
-          <a className="seo-text-link" href="/contact">Voir les coordonnées de DEB BEAUTÉ SPA</a>
         </section>
 
         <section className="section">

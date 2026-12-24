@@ -44,6 +44,22 @@ export default function DebBeaute() {
     return () => { document.body.style.overflow = ""; };
   }, [modalService, lightbox]);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [menuOpen]);
+
   const filteredProducts = useMemo(() => {
     return products.filter((product) => {
       const matchesCategory = selectedCategory === "Toutes" || product.category === selectedCategory;
@@ -68,24 +84,42 @@ export default function DebBeaute() {
             <span />
           </button>
           <nav id="primary-navigation" className={`main-nav ${menuOpen ? "open" : ""}`} aria-label="Navigation principale">
-            <a href="#accueil" onClick={closeMenu}>Accueil</a>
-            <a href="#apropos" onClick={closeMenu}>À propos</a>
-            <a href="/prestations" onClick={closeMenu}>Prestations</a>
-            <a href="/conseils" onClick={closeMenu}>Conseils</a>
-            <a href="#realisations" onClick={closeMenu}>Réalisations</a>
-            <a href="#produits" onClick={closeMenu}>Produits</a>
-            <a href="/contact" onClick={closeMenu}>Contact</a>
-            <button className="nav-reserve" type="button" onClick={() => { setModalService("Prestation à choisir"); closeMenu(); }}>Réserver</button>
+            <div className="mobile-nav-heading">
+              <span>DEB BEAUTÉ SPA</span>
+              <p>Beauté · Bien-être · Élégance</p>
+            </div>
+            <div className="mobile-nav-links">
+              <a href="#accueil" onClick={closeMenu}><span>Accueil</span><span aria-hidden="true">01</span></a>
+              <a href="#apropos" onClick={closeMenu}><span>À propos</span><span aria-hidden="true">02</span></a>
+              <a href="/prestations" onClick={closeMenu}><span>Prestations</span><span aria-hidden="true">03</span></a>
+              <a href="/conseils" onClick={closeMenu}><span>Conseils</span><span aria-hidden="true">04</span></a>
+              <a href="#realisations" onClick={closeMenu}><span>Réalisations</span><span aria-hidden="true">05</span></a>
+              <a href="#produits" onClick={closeMenu}><span>Produits</span><span aria-hidden="true">06</span></a>
+              <a href="/contact" onClick={closeMenu}><span>Contact</span><span aria-hidden="true">07</span></a>
+            </div>
+            <div className="mobile-nav-booking">
+              <p>Baobab · Dakar</p>
+              <button className="nav-reserve" type="button" onClick={() => { setModalService("Prestation à choisir"); closeMenu(); }}>Prendre rendez-vous</button>
+            </div>
           </nav>
         </div>
+        {menuOpen && <button className="menu-backdrop" type="button" aria-label="Fermer le menu" onClick={closeMenu} />}
       </header>
 
       <main>
         <section id="accueil" className="hero">
-          <div className="hero-image" aria-hidden="true" />
+          <div className="hero-image">
+            <Image
+              src="/images/Hair product.jpg"
+              alt="Femme aux cheveux texturés entourée de produits de soin capillaire"
+              fill
+              preload
+              sizes="(max-width: 760px) 100vw, 48vw"
+            />
+          </div>
           <div className="hero-overlay" />
           <div className="hero-content reveal">
-            <p className="eyebrow">BEAUTÉ · BIEN-ÊTRE · ÉLÉGANCE</p>
+            <p className="eyebrow">INSTITUT DE BEAUTÉ · BAOBAB, DAKAR</p>
             <h1>DEB BEAUTÉ <em>SPA</em></h1>
             <p className="hero-slogan">{siteConfig.slogan}</p>
             <p className="hero-copy">Votre adresse beauté à Dakar pour prendre soin de votre visage, de vos cheveux et de votre bien-être.</p>
@@ -93,6 +127,14 @@ export default function DebBeaute() {
               <a className="button button-gold" href="/prestations">Découvrir nos prestations <ArrowIcon /></a>
               <button className="button button-outline" type="button" onClick={() => setModalService("Prestation à choisir")}>Prendre rendez-vous</button>
             </div>
+            <div className="hero-location">
+              <span aria-hidden="true" />
+              <span>{siteConfig.location}</span>
+            </div>
+          </div>
+          <div className="hero-photo-caption" aria-hidden="true">
+            <span>DEB BEAUTÉ SPA</span>
+            <span>Beauté · Bien-être · Élégance</span>
           </div>
           <a className="scroll-cue" href="#apropos" aria-label="Découvrir la suite">
             <span />
