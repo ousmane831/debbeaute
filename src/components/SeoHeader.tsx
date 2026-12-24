@@ -12,7 +12,7 @@ export default function SeoHeader() {
     <header className="site-header scrolled">
       <div className="nav-shell">
         <a className="brand" href="/" aria-label="DEB BEAUTÉ SPA - Accueil" onClick={closeMenu}>
-          <Image className="brand-logo" src="/Logo_Deb_Beaute.webp" alt="Logo DEB BEAUTÉ SPA" width={1840} height={854} preload />
+          <Image className="brand-logo" src="/Logo_Deb_Beaute.png" alt="Logo DEB BEAUTÉ SPA" width={1840} height={854} preload />
           <span className="brand-spa">SPA</span>
         </a>
         <button

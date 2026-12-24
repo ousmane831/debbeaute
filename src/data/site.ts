@@ -30,7 +30,7 @@ export const categories: ServiceCategory[] = [
     seoTitle: "Spa à Dakar",
     shortName: "SPA",
     description: "Des moments de détente pensés pour vous ressourcer.",
-    image: "/images/spa.webp",
+    image: "/images/spa.jpg",
     services: [
       { slug: "hammam", name: "Hammam", description: "Un rituel de chaleur et de relaxation." },
       { slug: "damp-traditionnel", name: "Damp traditionnel", description: "Un soin traditionnel favorisant la détente." },
@@ -44,7 +44,7 @@ export const categories: ServiceCategory[] = [
     seoTitle: "Soins du visage à Dakar",
     shortName: "VISAGE",
     description: "Une routine adaptée pour retrouver éclat et confort.",
-    image: "/images/visage.webp",
+    image: "/images/huil_soin_visage.jfif",
     services: [
       { slug: "soins-du-visage", name: "Soins du visage", description: "Un soin personnalisé pour le nettoyage et l'entretien de la peau." },
       { slug: "beaute-entretien-visage", name: "Beauté et entretien du visage", description: "Une prestation dédiée à la beauté naturelle du visage." },
@@ -56,7 +56,7 @@ export const categories: ServiceCategory[] = [
     seoTitle: "Manucure et pédicure à Dakar",
     shortName: "ONGLES",
     description: "Des gestes précis pour des mains et des pieds impeccables.",
-    image: "/images/mains.webp",
+    image: "/images/massage_pied.jpg",
     services: [
       { slug: "manucure", name: "Manucure", description: "Soin esthétique des mains et des ongles." },
       { slug: "pedicure", name: "Pédicure", description: "Soin esthétique des pieds." },
@@ -69,7 +69,7 @@ export const categories: ServiceCategory[] = [
     seoTitle: "Beauté du regard à Dakar",
     shortName: "REGARD",
     description: "Subtilité et précision pour mettre vos yeux en valeur.",
-    image: "/images/regard.webp",
+    image: "/images/regard.jpg",
     services: [
       { slug: "extensions-cils", name: "Extensions de cils", description: "Une pose adaptée pour étoffer et allonger le regard." },
       { slug: "epilation", name: "Épilation", description: "Épilation précise pour une finition nette." },
@@ -82,7 +82,7 @@ export const categories: ServiceCategory[] = [
     seoTitle: "Coiffure à Dakar",
     shortName: "COIFFURE",
     description: "Créativité, tresses, twists et coiffures sur mesure.",
-    image: "/images/salon-coiffure.webp",
+    image: "/images/tress.jfif",
     services: [
       { slug: "coiffure-cheveux", name: "Coiffure", description: "Coiffage et mise en beauté des cheveux." },
       { slug: "tresses", name: "Tresses", description: "Réalisation de tresses aux styles variés." },
@@ -99,7 +99,7 @@ export const categories: ServiceCategory[] = [
     seoTitle: "Soins capillaires Mizani à Dakar",
     shortName: "MIZANI",
     description: "Des rituels professionnels pour vos cheveux nappy, locks et twists.",
-    image: "/images/capillaire.webp",
+    image: "/images/Capillaire.jpg",
     services: [
       { slug: "traitement-profond-mizani", name: "Traitement profond Mizani", description: "Soin professionnel visant à nourrir et renforcer les cheveux." },
       { slug: "soin-cuir-chevelu", name: "Soin du cuir chevelu", description: "Entretien du cuir chevelu et des longueurs." },
@@ -124,29 +124,29 @@ export const products: Product[] = [
     name: "Produits de soins du visage",
     category: "Soins du visage",
     description: "Découvrez les soins pour le visage disponibles à l'institut.",
-    image: "/images/Ampoule-120ml.webp",
+    image: "/images/huil.jfif",
   },
   {
     name: "Produits de beauté",
     category: "Beauté",
     description: "Sélection de produits de beauté proposée par DEB BEAUTÉ SPA.",
-    image: "/images/beccss-body-care-products.webp",
+    image: "/images/beccss-body-care-products.jpg",
   },
   {
     name: "Gammes capillaires",
     category: "Soins capillaires",
     description: "Retrouvez les gammes adaptées à l'entretien et au soin des cheveux.",
-    image: "/images/capillaire.webp",
+    image: "/images/Hair product.jpg",
   },
 ];
 
 export const gallery = [
-  { image: "/images/hero.webp", alt: "Portrait dans une ambiance de spa" },
-  { image: "/images/visage.webp", alt: "Soin et produits pour le visage" },
-  { image: "/images/mains.webp", alt: "Manucure et soin des mains" },
-  { image: "/images/regard.webp", alt: "Accessoires de maquillage et beauté du regard" },
-  { image: "/images/salon-coiffure.webp", alt: "Coiffeuse réalisant des tresses dans un salon" },
-  { image: "/images/capillaire.webp", alt: "Soin pour cheveux texturés" },
+  { image: "/images/hero.jpg", alt: "Portrait dans une ambiance de spa" },
+  { image: "/images/huil_soin_visage.jfif", alt: "Sérum de soin pour le visage" },
+  { image: "/images/massage_pied.jpg", alt: "Massage et soin des pieds" },
+  { image: "/images/regard.jpg", alt: "Maquillage et beauté du regard" },
+  { image: "/images/tress.jfif", alt: "Réalisation de tresses dans un salon" },
+  { image: "/images/Hair product.jpg", alt: "Produits de soin capillaire" },
 ];
 
 export function getCategoryBySlug(slug: string) {

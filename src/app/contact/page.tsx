@@ -112,7 +112,7 @@ export default function ContactPage() {
             },
             areaServed: "Dakar",
             sameAs: ["https://www.tiktok.com/@debbeaute"],
-            logo: "https://debbeautespa.sn/Logo_Deb_Beaute.webp",
+            logo: "https://debbeautespa.sn/Logo_Deb_Beaute.png",
           }),
         }}
       />

@@ -177,7 +177,7 @@ export default async function ArticlePage({ params }: PageProps) {
               name: "DEB BEAUTÉ SPA",
               logo: {
                 "@type": "ImageObject",
-                url: "https://debbeautespa.sn/Logo_Deb_Beaute.webp",
+                url: "https://debbeautespa.sn/Logo_Deb_Beaute.png",
               },
             },
           }),

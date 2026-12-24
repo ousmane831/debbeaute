@@ -59,7 +59,7 @@ export default function DebBeaute() {
       <header className={`site-header ${scrolled ? "scrolled" : ""}`}>
         <div className="nav-shell">
           <a className="brand" href="#accueil" aria-label="DEB BEAUTÉ SPA - Accueil" onClick={closeMenu}>
-            <Image className="brand-logo" src="/Logo_Deb_Beaute.webp" alt="DEB BEAUTÉ" width={1840} height={854} preload />
+            <Image className="brand-logo" src="/Logo_Deb_Beaute.png" alt="DEB BEAUTÉ" width={1840} height={854} preload />
             <span className="brand-spa">SPA</span>
           </a>
           <button className="menu-toggle" type="button" aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"} aria-controls="primary-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen((value) => !value)}>
@@ -101,9 +101,9 @@ export default function DebBeaute() {
         <section id="apropos" className="about section">
           <div className="section-shell about-grid">
             <div className="about-visual">
-              <Image src="/images/About.webp" alt="Application d'huile lors d'un soin du corps au spa" width={736} height={1104} sizes="(max-width: 760px) 100vw, 50vw" priority />
+              <Image src="/images/About.jfif" alt="Application d'huile lors d'un soin du corps au spa" width={736} height={1104} sizes="(max-width: 760px) 100vw, 50vw" priority />
               <div className="about-seal">
-                <Image className="about-seal-logo" src="/Logo_Deb_Beaute.webp" alt="Logo DEB BEAUTÉ SPA" width={1840} height={854} />
+                <Image className="about-seal-logo" src="/Logo_Deb_Beaute.png" alt="Logo DEB BEAUTÉ SPA" width={1840} height={854} />
               </div>
             </div>
             <div className="about-copy">
@@ -296,7 +296,7 @@ export default function DebBeaute() {
       <footer>
         <div className="section-shell footer-grid">
           <div className="brand footer-brand">
-            <Image className="brand-logo" src="/Logo_Deb_Beaute.webp" alt="DEB BEAUTÉ" width={1840} height={854} />
+            <Image className="brand-logo" src="/Logo_Deb_Beaute.png" alt="DEB BEAUTÉ" width={1840} height={854} />
             <span className="brand-spa">SPA</span>
           </div>
           <p>Beauté, bien-être, élégance.</p>

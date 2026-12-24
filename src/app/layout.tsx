@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     images: [
       {
-        url: "/Logo_Deb_Beaute.webp",
+        url: "/Logo_Deb_Beaute.png",
         width: 1840,
         height: 854,
         alt: "Logo DEB BEAUTÉ SPA",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     title: "DEB BEAUTÉ SPA | Institut de beauté et spa à Dakar",
     description:
       "Beauté, bien-être et élégance à Baobab, Dakar.",
-    images: ["/Logo_Deb_Beaute.webp"],
+    images: ["/Logo_Deb_Beaute.png"],
   },
 };
 
@@ -76,7 +76,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 addressNeighborhood: "Baobab",
               },
               areaServed: "Dakar",
-              logo: `${siteUrl}/Logo_Deb_Beaute.webp`,
+              logo: `${siteUrl}/Logo_Deb_Beaute.png`,
               sameAs: ["https://www.tiktok.com/@debbeaute"],
             }),
           }}

@@ -6,7 +6,7 @@ export default function SeoFooter() {
     <footer>
       <div className="section-shell footer-grid">
         <a className="brand footer-brand" href="/" aria-label="DEB BEAUTÉ SPA - Accueil">
-          <Image className="brand-logo" src="/Logo_Deb_Beaute.webp" alt="Logo DEB BEAUTÉ SPA" width={1840} height={854} />
+          <Image className="brand-logo" src="/Logo_Deb_Beaute.png" alt="Logo DEB BEAUTÉ SPA" width={1840} height={854} />
           <span className="brand-spa">SPA</span>
         </a>
         <p>Beauté, bien-être, élégance.</p>

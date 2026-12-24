@@ -23,7 +23,7 @@ export const articles: Article[] = [
     description:
       "Découvrez une routine visage simple pour nettoyer, protéger et nourrir la peau avec les gestes adaptés à vos besoins.",
     category: "Visage",
-    image: "/images/visage.webp",
+    image: "/images/huil_soin_visage.jfif",
     imageAlt: "Produits et soin pour le visage",
     excerpt:
       "Une routine régulière et adaptée permet de préserver le confort de la peau sans multiplier les gestes inutiles.",
@@ -65,7 +65,7 @@ export const articles: Article[] = [
     description:
       "Découvrez les rôles complémentaires d'une routine quotidienne et d'un soin professionnel du visage à Dakar.",
     category: "Visage",
-    image: "/images/visage.webp",
+    image: "/images/huil_soin_visage.jfif",
     imageAlt: "Soin professionnel du visage",
     excerpt:
       "Entretiens réguliers et soins professionnels constituent deux étapes complémentaires pour prendre soin de son visage.",
@@ -102,7 +102,7 @@ export const articles: Article[] = [
     description:
       "Découvrez comment le hammam peut s'inscrire dans une parenthèse détente et préparer les gestes de soin du corps.",
     category: "Spa",
-    image: "/images/spa.webp",
+    image: "/images/spa.jpg",
     imageAlt: "Ambiance hammam et bien-être",
     excerpt:
       "Le hammam est surtout apprécié comme un rituel de chaleur et de détente, dans une expérience pensée pour ralentir.",
@@ -139,7 +139,7 @@ export const articles: Article[] = [
     description:
       "Conseils pratiques pour intégrer des gestes simples d'entretien des mains, des pieds et des ongles à votre routine.",
     category: "Mains & Pieds",
-    image: "/images/mains.webp",
+    image: "/images/massage_pied.jpg",
     imageAlt: "Soin esthétique des mains",
     excerpt:
       "Des gestes réguliers peuvent aider à conserver des mains et des pieds propres, doux et bien entretenus.",
@@ -182,7 +182,7 @@ export const articles: Article[] = [
     description:
       "Adoptez une routine douce et régulière pour préserver vos cheveux après un traitement professionnel.",
     category: "Cheveux",
-    image: "/images/capillaire.webp",
+    image: "/images/Hair product.jpg",
     imageAlt: "Cheveux texturés après un soin professionnel",
     excerpt:
       "Après un traitement, des gestes doux et une routine adaptée peuvent aider à préserver confort et définition.",
@@ -225,7 +225,7 @@ export const articles: Article[] = [
     description:
       "Apprenez à organiser une routine beauté simple en tenant compte de votre visage, de vos cheveux et de vos habitudes.",
     category: "Bien-être",
-    image: "/images/hero.webp",
+    image: "/images/hero.jpg",
     imageAlt: "Ambiance beauté et bien-être",
     excerpt:
       "Une routine efficace ne doit pas être la plus longue : elle doit être régulière, cohérente et adaptée à vos besoins.",
