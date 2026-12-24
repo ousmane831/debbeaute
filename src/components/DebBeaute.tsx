@@ -65,6 +65,7 @@ export default function DebBeaute() {
           <button className="menu-toggle" type="button" aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"} aria-controls="primary-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen((value) => !value)}>
             <span />
             <span />
+            <span />
           </button>
           <nav id="primary-navigation" className={`main-nav ${menuOpen ? "open" : ""}`} aria-label="Navigation principale">
             <a href="#accueil" onClick={closeMenu}>Accueil</a>

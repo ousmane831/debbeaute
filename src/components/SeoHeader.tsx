@@ -25,6 +25,7 @@ export default function SeoHeader() {
         >
           <span />
           <span />
+          <span />
         </button>
         <nav id="seo-primary-navigation" className={`main-nav ${menuOpen ? "open" : ""}`} aria-label="Navigation principale">
           <a href="/" onClick={closeMenu}>Accueil</a>
