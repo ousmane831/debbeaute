@@ -132,10 +132,6 @@ export default function DebBeaute() {
               <span>{siteConfig.location}</span>
             </div>
           </div>
-          <div className="hero-photo-caption" aria-hidden="true">
-            <span>DEB BEAUTÉ SPA</span>
-            <span>Beauté · Bien-être · Élégance</span>
-          </div>
           <a className="scroll-cue" href="#apropos" aria-label="Découvrir la suite">
             <span />
           </a>
