@@ -185,6 +185,7 @@ export default function DebBeaute() {
             </div>
 
             <div className="service-directory">
+              <h3 className="service-directory-title">Tous nos soins en détail</h3>
               {categories.map((category) => (
                 <details key={category.name}>
                   <summary>{category.name}<span>+</span></summary>
