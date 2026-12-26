@@ -143,7 +143,7 @@ export const products: Product[] = [
 ];
 
 export const gallery = [
-  { image: "/images/hero.jpg", alt: "Portrait dans une ambiance de spa" },
+  { image: "/images/spa.jpg", alt: "Ambiance de spa avec serviettes, pierres et bougies" },
   { image: "/images/huil_soin_visage.jfif", alt: "Sérum de soin pour le visage" },
   { image: "/images/massage_pied.jpg", alt: "Massage et soin des pieds" },
   { image: "/images/regard.jpg", alt: "Maquillage et beauté du regard" },

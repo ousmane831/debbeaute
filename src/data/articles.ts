@@ -225,8 +225,8 @@ export const articles: Article[] = [
     description:
       "Apprenez à organiser une routine beauté simple en tenant compte de votre visage, de vos cheveux et de vos habitudes.",
     category: "Bien-être",
-    image: "/images/hero.jpg",
-    imageAlt: "Ambiance beauté et bien-être",
+    image: "/images/spa.jpg",
+    imageAlt: "Ambiance de spa avec serviettes, pierres et bougies",
     excerpt:
       "Une routine efficace ne doit pas être la plus longue : elle doit être régulière, cohérente et adaptée à vos besoins.",
     relatedPrestations: [

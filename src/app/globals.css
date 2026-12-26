@@ -240,7 +240,7 @@ footer p { color: var(--gray); font-family: var(--font-playfair), serif; font-st
 .lightbox button { position: absolute; top: 20px; right: 28px; border: 0; background: transparent; color: white; font-size: 42px; cursor: pointer; }
 
 .seo-page { padding-top: var(--header-height); }
-.seo-hero { min-height: 520px; display: flex; align-items: center; background: linear-gradient(135deg, rgba(17,16,14,.96), rgba(17,16,14,.82)), url("/images/hero.jpg") center/cover no-repeat; color: white; }
+.seo-hero { min-height: 520px; display: flex; align-items: center; background: linear-gradient(135deg, rgba(17,16,14,.96), rgba(17,16,14,.82)), url("/images/spa.jpg") center/cover no-repeat; color: white; }
 .seo-hero-content { max-width: 780px; margin-left: max(24px, calc((100% - 1180px) / 2)); }
 .seo-hero h1 { max-width: 760px; margin: 12px 0 20px; font-family: var(--font-playfair), serif; font-size: clamp(48px, 7vw, 82px); line-height: .98; }
 .seo-hero-content > p:not(.eyebrow) { max-width: 640px; margin-bottom: 28px; color: rgba(255,255,255,.78); line-height: 1.8; }
@@ -305,7 +305,7 @@ footer p { color: var(--gray); font-family: var(--font-playfair), serif; font-st
 .seo-category-links a { border: 1px solid var(--border); background: white; min-height: 44px; display: inline-flex; align-items: center; padding: 0 14px; color: var(--gold-on-light); font-size: 12px; }
 .seo-booking-strip { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
 .seo-booking-strip h2 { color: white; margin: 8px 0 0; font-family: var(--font-playfair), serif; font-size: clamp(38px, 5vw, 58px); }
-.contact-seo-hero { background: linear-gradient(135deg, rgba(17,16,14,.96), rgba(17,16,14,.82)), url("/images/hero.jpg") center/cover no-repeat; }
+.contact-seo-hero { background: linear-gradient(135deg, rgba(17,16,14,.96), rgba(17,16,14,.82)), url("/images/spa.jpg") center/cover no-repeat; }
 .contact-whatsapp-actions { display: flex; gap: 12px; }
 .conseils-hero { background: linear-gradient(135deg, rgba(17,16,14,.96), rgba(17,16,14,.82)), url("/images/huil_soin_visage.jfif") center/cover no-repeat; }
 .article-category-list { display: flex; flex-wrap: wrap; gap: 8px; margin: -12px 0 28px; }
@@ -321,7 +321,7 @@ footer p { color: var(--gray); font-family: var(--font-playfair), serif; font-st
 .article-card-content h2 a { color: var(--black); }
 .article-card-content > span { color: var(--muted-ink); font-size: 13px; line-height: 1.7; }
 .article-read-link { min-height: 46px; margin-top: auto; border-top: 1px solid #ebe5da; display: flex; align-items: end; padding-bottom: 4px; color: var(--gold-on-light); text-transform: uppercase; font-size: 10px; letter-spacing: 1px; }
-.article-hero { min-height: 470px; display: flex; align-items: end; background: linear-gradient(135deg, rgba(17,16,14,.96), rgba(17,16,14,.78)), url("/images/hero.jpg") center/cover no-repeat; color: white; }
+.article-hero { min-height: 470px; display: flex; align-items: end; background: linear-gradient(135deg, rgba(17,16,14,.96), rgba(17,16,14,.78)), url("/images/spa.jpg") center/cover no-repeat; color: white; }
 .article-hero-content { padding-top: 90px; padding-bottom: 68px; }
 .article-hero h1 { max-width: 900px; margin: 12px 0 18px; font-family: var(--font-playfair), serif; font-size: clamp(48px, 7vw, 78px); line-height: 1; }
 .article-hero-content > p:not(.eyebrow) { max-width: 760px; color: rgba(255,255,255,.78); line-height: 1.8; }

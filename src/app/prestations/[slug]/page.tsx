@@ -208,6 +208,7 @@ export default async function PrestationPage({ params }: PageProps) {
               name: "DEB BEAUTÉ SPA",
               url: "https://debbeautespa.sn",
               telephone: ["+221 77 746 97 39", "+221 77 637 30 45"],
+              sameAs: [siteConfig.tiktok, siteConfig.instagram, siteConfig.facebook],
               address: {
                 "@type": "PostalAddress",
                 addressLocality: "Dakar",

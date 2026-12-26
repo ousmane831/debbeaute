@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
+import { siteConfig } from "@/data/site";
 import "./globals.css";
 
 const siteUrl = "https://debbeautespa.sn";
@@ -77,7 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               },
               areaServed: "Dakar",
               logo: `${siteUrl}/Logo_Deb_Beaute.png`,
-              sameAs: ["https://www.tiktok.com/@debbeaute"],
+              sameAs: [siteConfig.tiktok, siteConfig.instagram, siteConfig.facebook],
             }),
           }}
         />

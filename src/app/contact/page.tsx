@@ -111,7 +111,7 @@ export default function ContactPage() {
               addressCountry: "SN",
             },
             areaServed: "Dakar",
-            sameAs: ["https://www.tiktok.com/@debbeaute"],
+            sameAs: [siteConfig.tiktok, siteConfig.instagram, siteConfig.facebook],
             logo: "https://debbeautespa.sn/Logo_Deb_Beaute.png",
           }),
         }}
