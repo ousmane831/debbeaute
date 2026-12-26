@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { categories, gallery, products, siteConfig, type Product } from "@/data/site";
 
 function WhatsAppIcon({ size = 20 }: { size?: number }) {
@@ -20,9 +21,63 @@ function ArrowIcon() {
   );
 }
 
+function TikTokIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M14.2 3h3c.2 2.2 1.5 3.9 3.8 4.7v3.2a9.4 9.4 0 0 1-3.8-1.4v5.2a6.4 6.4 0 1 1-6.4-6.4c.4 0 .8 0 1.2.1v3.3a3.2 3.2 0 1 0 2.2 3V3Z" />
+    </svg>
+  );
+}
+
+function InstagramIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.8" r=".8" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function FacebookIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M13.5 21v-8h2.8l.4-3h-3.2V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.4-.1-2.6-.1-2.6 0-4.3 1.5-4.3 4.4V10H7v3h2.9v8h3.6Z" />
+    </svg>
+  );
+}
+
 function buildWhatsAppUrl(phone: string, message: string) {
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
+
+function scrollRevealProps(delay = 0, initialScale = 1) {
+  return {
+    "data-scroll-reveal": "",
+    initial: { opacity: 0, y: 24, scale: initialScale },
+    whileInView: { opacity: 1, y: 0, scale: 1 },
+    viewport: { once: true, amount: 0.18 },
+    transition: { duration: 0.65, delay, ease: "easeOut" as const },
+  };
+}
+
+const bookingSteps = [
+  {
+    number: "01",
+    title: "Choisir",
+    description: "Choisissez une prestation, puis indiquez la date et l'heure souhaitées.",
+  },
+  {
+    number: "02",
+    title: "Envoyer la demande",
+    description: "Transmettez votre demande à l'institut via WhatsApp.",
+  },
+  {
+    number: "03",
+    title: "Confirmation par l'institut",
+    description: "L'institut vérifie votre demande et vous confirme la disponibilité.",
+  },
+];
 
 export default function DebBeaute() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -31,6 +86,17 @@ export default function DebBeaute() {
   const [query, setQuery] = useState("");
   const [lightbox, setLightbox] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const bookingStepsRef = useRef<HTMLElement | null>(null);
+  const [activeBookingStep, setActiveBookingStep] = useState(0);
+  const { scrollYProgress: bookingStepsProgress } = useScroll({
+    target: bookingStepsRef,
+    offset: ["start start", "end end"],
+  });
+
+  useMotionValueEvent(bookingStepsProgress, "change", (progress) => {
+    const nextStep = Math.min(bookingSteps.length - 1, Math.floor(progress * bookingSteps.length));
+    setActiveBookingStep((current) => current === nextStep ? current : nextStep);
+  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
@@ -147,7 +213,7 @@ export default function DebBeaute() {
             </div>
             <div className="about-copy">
               <p className="section-kicker">Notre univers</p>
-              <h2>La beauté commence quand on prend soin de soi.</h2>
+              <motion.h2 {...scrollRevealProps()}>La beauté commence quand on prend soin de soi.</motion.h2>
               <p>DEB BEAUTÉ SPA est un institut de beauté situé à Baobab, Dakar, dédié à la beauté, au bien-être et à l'élégance des femmes.</p>
               <p>De la coiffure aux soins du visage, en passant par le spa, les mains, les pieds et le regard, nous créons une expérience attentive dans un univers chaleureux.</p>
               <div className="signature">Votre beauté, notre priorité.</div>
@@ -160,13 +226,18 @@ export default function DebBeaute() {
             <div className="section-heading">
               <div>
                 <p className="section-kicker">Notre savoir-faire</p>
-                <h2>Nos prestations</h2>
+                <motion.h2 {...scrollRevealProps()}>Nos prestations</motion.h2>
               </div>
               <p>Chaque soin est proposé avec attention, douceur et professionnalisme.</p>
             </div>
             <div className="category-grid">
               {categories.map((category, index) => (
-                <article className="category-card" key={category.name}>
+                <motion.article
+                  className="category-card"
+                  key={category.name}
+                  {...scrollRevealProps(index * 0.06, 0.95)}
+                  whileHover={{ y: -3 }}
+                >
                   <div className="card-image">
                     <Image src={category.image} alt={category.name} width={1200} height={900} sizes="(max-width: 760px) 100vw, (max-width: 980px) 50vw, 33vw" />
                     <span>{String(index + 1).padStart(2, "0")}</span>
@@ -180,14 +251,16 @@ export default function DebBeaute() {
                       <button type="button" onClick={() => setModalService(category.services[0].name)}>Réserver</button>
                     </div>
                   </div>
-                </article>
+                </motion.article>
               ))}
             </div>
 
             <div className="service-directory">
-              <h3 className="service-directory-title">Tous nos soins en détail</h3>
+              <motion.h3 className="service-directory-title" {...scrollRevealProps()}>
+                Tous nos soins en détail
+              </motion.h3>
               {categories.map((category) => (
-                <details key={category.name}>
+                <motion.details key={category.name} {...scrollRevealProps()}>
                   <summary>{category.name}<span>+</span></summary>
                   <div className="service-list">
                     {category.services.map((service) => (
@@ -203,7 +276,7 @@ export default function DebBeaute() {
                       </article>
                     ))}
                   </div>
-                </details>
+                </motion.details>
               ))}
             </div>
           </div>
@@ -213,7 +286,7 @@ export default function DebBeaute() {
           <div className="haircare-image" />
           <div className="haircare-content">
             <p className="section-kicker">Rituels professionnels</p>
-            <h2>Soins capillaires Mizani</h2>
+            <motion.h2 {...scrollRevealProps()}>Soins capillaires Mizani</motion.h2>
             <p>Des traitements professionnels pensés pour nourrir, réparer et sublimer différentes textures capillaires.</p>
             <ul>
               <li>Réparation en profondeur</li>
@@ -232,16 +305,23 @@ export default function DebBeaute() {
             <div className="section-heading">
               <div>
                 <p className="section-kicker">Galerie</p>
-                <h2>Nos réalisations</h2>
+                <motion.h2 {...scrollRevealProps()}>Nos réalisations</motion.h2>
               </div>
               <p>Un aperçu inspirant de l'univers beauté et bien-être.</p>
             </div>
             <div className="gallery-grid">
               {gallery.map((item, index) => (
-                <button type="button" key={item.image} className={`gallery-item item-${index + 1}`} onClick={() => setLightbox(item.image)} aria-label={`Voir : ${item.alt} en grand`}>
+                <motion.button
+                  type="button"
+                  key={item.image}
+                  className={`gallery-item item-${index + 1}`}
+                  onClick={() => setLightbox(item.image)}
+                  aria-label={`Voir : ${item.alt} en grand`}
+                  {...scrollRevealProps(index * 0.06, 0.95)}
+                >
                   <Image src={item.image} alt={item.alt} width={1200} height={900} sizes="(max-width: 760px) 50vw, 33vw" />
                   <span>Voir <ArrowIcon /></span>
-                </button>
+                </motion.button>
               ))}
             </div>
           </div>
@@ -250,19 +330,19 @@ export default function DebBeaute() {
         <section className="why section">
           <div className="section-shell">
             <p className="section-kicker">Pourquoi nous choisir</p>
-            <h2>Une expérience beauté pensée pour vous.</h2>
+            <motion.h2 {...scrollRevealProps()}>Une expérience beauté pensée pour vous.</motion.h2>
             <div className="why-grid">
               {[
                 ["01", "Diversité", "Plusieurs univers de beauté et de bien-être au même endroit."],
                 ["02", "Attention", "Une écoute attentive pour comprendre vos envies."],
                 ["03", "Professionnalisme", "Des prestations réalisées avec soin et précision."],
                 ["04", "Confort", "Un espace accueillant où prendre du temps pour soi."],
-              ].map(([number, title, text]) => (
-                <article key={title}>
+              ].map(([number, title, text], index) => (
+                <motion.article key={title} {...scrollRevealProps(index * 0.06, 0.95)}>
                   <span>{number}</span>
                   <h3>{title}</h3>
                   <p>{text}</p>
-                </article>
+                </motion.article>
               ))}
             </div>
           </div>
@@ -273,7 +353,7 @@ export default function DebBeaute() {
             <div className="section-heading">
               <div>
                 <p className="section-kicker">Boutique</p>
-                <h2>Nos produits</h2>
+                <motion.h2 {...scrollRevealProps()}>Nos produits</motion.h2>
               </div>
               <p>Les soins disponibles à l'institut peuvent être découverts avant votre visite.</p>
             </div>
@@ -290,8 +370,13 @@ export default function DebBeaute() {
             </div>
             {filteredProducts.length ? (
               <div className="product-grid">
-                {filteredProducts.map((product: Product) => (
-                  <article className="product-card" key={product.name}>
+                {filteredProducts.map((product: Product, index) => (
+                  <motion.article
+                    className="product-card"
+                    key={product.name}
+                    {...scrollRevealProps(index * 0.06, 0.95)}
+                    whileHover={{ y: -3 }}
+                  >
                     <div className="product-image"><Image src={product.image} alt={product.name} width={736} height={920} sizes="(max-width: 760px) 100vw, 33vw" /></div>
                     <div className="product-content">
                       <p>{product.category}</p>
@@ -302,7 +387,7 @@ export default function DebBeaute() {
                         Commander sur WhatsApp <WhatsAppIcon size={18} />
                       </a>
                     </div>
-                  </article>
+                  </motion.article>
                 ))}
               </div>
             ) : (
@@ -311,24 +396,70 @@ export default function DebBeaute() {
           </div>
         </section>
 
+        <section ref={bookingStepsRef} className="booking-steps section">
+          <div className="booking-steps-sticky">
+            <div className="section-shell">
+              <div className="section-heading">
+                <div>
+                  <motion.h2 {...scrollRevealProps()}>Comment réserver</motion.h2>
+                </div>
+              </div>
+              <div className="booking-steps-grid">
+                {bookingSteps.map((step, index) => (
+                  <motion.article
+                    className="booking-step"
+                    key={step.number}
+                    data-scroll-reveal=""
+                    initial={false}
+                    animate={{
+                      opacity: activeBookingStep === index ? 1 : 0.4,
+                      y: activeBookingStep === index ? 0 : 12,
+                      scale: activeBookingStep === index ? 1 : 0.97,
+                    }}
+                    transition={{ duration: 0.5, ease: "easeOut" }}
+                    aria-current={activeBookingStep === index ? "step" : undefined}
+                  >
+                    <span>{step.number}</span>
+                    <h3>{step.title}</h3>
+                    <p>{step.description}</p>
+                  </motion.article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section id="contact" className="contact section">
           <div className="section-shell contact-grid">
             <div>
               <p className="section-kicker">Prenez rendez-vous</p>
-              <h2>Une envie de vous faire belle ?</h2>
+              <motion.h2 {...scrollRevealProps()}>Une envie de vous faire belle ?</motion.h2>
               <p>Échangeons sur votre prestation et votre disponibilité.</p>
               <button className="button button-gold" type="button" onClick={() => setModalService("Prestation à choisir")}>Réserver sur WhatsApp <WhatsAppIcon /></button>
             </div>
-            <div className="contact-card">
+            <motion.div className="contact-card" {...scrollRevealProps()}>
               <h3>DEB BEAUTÉ SPA</h3>
               <dl>
                 <div><dt>Adresse</dt><dd>{siteConfig.location}</dd></div>
                 <div><dt>Téléphone 1</dt><dd><a href={`tel:${siteConfig.phones.primary.replace(/\s/g, "")}`}>{siteConfig.phones.primary}</a></dd></div>
                 <div><dt>Téléphone 2</dt><dd><a href={`tel:${siteConfig.phones.secondary.replace(/\s/g, "")}`}>{siteConfig.phones.secondary}</a></dd></div>
-                <div><dt>Réseau</dt><dd><a href={siteConfig.tiktok} target="_blank" rel="noopener noreferrer">TikTok @debbeaute</a></dd></div>
+                <div>
+                  <dt>Réseaux</dt>
+                  <dd className="contact-social-links">
+                    <a href={siteConfig.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok DEB BEAUTÉ SPA">
+                      <TikTokIcon />
+                    </a>
+                    <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram DEB BEAUTÉ SPA">
+                      <InstagramIcon />
+                    </a>
+                    <a href={siteConfig.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook DEB BEAUTÉ SPA">
+                      <FacebookIcon />
+                    </a>
+                  </dd>
+                </div>
               </dl>
               <a className="seo-text-link" href="/contact">Voir la page Contact</a>
-            </div>
+            </motion.div>
           </div>
         </section>
       </main>

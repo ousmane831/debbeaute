@@ -11,6 +11,8 @@ export const siteConfig = {
   whatsappPrimary: "221777469739",
   whatsappSecondary: "221776373045",
   tiktok: "https://www.tiktok.com/@debbeaute",
+  instagram: "https://www.instagram.com/deb_beaute1",
+  facebook: "https://www.facebook.com/ndeye.sene.319/",
 };
 
 export type ServiceCategory = {

@@ -33,10 +33,12 @@ export default function PrestationsPage() {
             <p>
               À Baobab, DEB BEAUTÉ SPA propose plusieurs univers de beauté et de bien-être pour prendre soin du visage, des cheveux, des mains, des pieds et du regard.
             </p>
-            <a className="button button-gold" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-              Demander des informations
-            </a>
-            <a className="seo-text-link" href="/contact">Voir les coordonnées de DEB BEAUTÉ SPA</a>
+            <div className="seo-hero-actions">
+              <a className="button button-gold" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                Demander des informations
+              </a>
+              <a className="seo-text-link" href="/contact">Voir les coordonnées de DEB BEAUTÉ SPA</a>
+            </div>
           </div>
         </section>
 
@@ -60,8 +62,17 @@ export default function PrestationsPage() {
                     <h2>{category.name}</h2>
                     <span>{category.description}</span>
                     <div className="seo-card-actions">
-                      <a href={`/prestations/${category.slug}`}>Découvrir</a>
-                      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">Réserver</a>
+                      <a href={`/prestations/${category.slug}`} aria-label={`Découvrir ${category.name}`}>
+                        Découvrir
+                      </a>
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Réserver ${category.name} sur WhatsApp`}
+                      >
+                        Réserver
+                      </a>
                     </div>
                   </div>
                 </article>
